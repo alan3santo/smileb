@@ -8,6 +8,7 @@ Options -Indexes
   </FilesMatch>
   <FilesMatch "\.(webp|jpg|woff2)$">
     Header set Cache-Control "public, max-age=2592000"
+    Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
 </IfModule>
 # bloqueia a pasta do git
