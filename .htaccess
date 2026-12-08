@@ -1,0 +1,14 @@
+Options -Indexes
+<IfModule mod_headers.c>
+  # o site principal usa uma politica de seguranca que bloqueia os estilos e scripts inline desta pagina
+  Header always unset Content-Security-Policy
+  Header unset Content-Security-Policy
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+# bloqueia a pasta do git
+RedirectMatch 404 /\.git
